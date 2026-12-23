@@ -1,19 +1,19 @@
 {
-  "name": "backend",
+  "name": "found-backend",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "build": "rimraf 4000 && tsc",
     "cmp": "rimraf 4000 && tsc -w",
-    "start": "nodemon src/index.js"
+    "start": "npm run build && node 4000/index.js",
+    "seed": "npm run build && node 4000/seeders/createSuperAdmin.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
@@ -23,16 +23,12 @@
     "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
     "nodemon": "^3.1.14",
-    "rimraf": "^6.0.0",
-    "typescript": "^5.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ONOGGROUP/foundation-backend.git"
-  },
-  "bugs": {
-    "url": "https://github.com/ONOGGROUP/foundation-backend/issues"
-  },
-  "homepage": "https://github.com/ONOGGROUP/foundation-backend#readme"
+    "rimraf": "^6.1.5",
+    "typescript": "^7.1.2"
+  }
 }

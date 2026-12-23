@@ -1,11 +1,9 @@
 import jwt, { type JwtPayload, type SignOptions } from "jsonwebtoken";
 import { env, requireEnv } from "../config/env";
-import { USER_ROLES, type TokenPayload, type UserRole } from "../types/auth";
+import type { TokenPayload } from "../types/auth";
 
-const VALID_ROLES = new Set<string>(USER_ROLES);
-
-const isUserRole = (value: unknown): value is UserRole =>
-  typeof value === "string" && VALID_ROLES.has(value);
+const isValidRoleSlug = (value: unknown): value is string =>
+  typeof value === "string" && value.trim().length > 0;
 
 export const generateToken = (
   payload: TokenPayload,
@@ -26,16 +24,19 @@ export const verifyToken = (token: string): TokenPayload => {
     throw new Error("Invalid token payload");
   }
 
-  if (!isUserRole(decoded.role)) {
+  if (!isValidRoleSlug(decoded.role)) {
     throw new Error("Invalid token role");
   }
 
   return {
     id: decoded.id,
-    role: decoded.role,
+    role: decoded.role.trim().toLowerCase(),
     ...(typeof decoded.email === "string" ? { email: decoded.email } : {}),
     ...(typeof decoded.roleId === "string" || typeof decoded.roleId === "number"
       ? { roleId: decoded.roleId }
+      : {}),
+    ...(typeof decoded.rememberMe === "boolean"
+      ? { rememberMe: decoded.rememberMe }
       : {}),
   };
 };

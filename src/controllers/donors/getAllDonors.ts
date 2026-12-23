@@ -1,5 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import statusCodes from "../../common/statusCodes";
+import { requirePermission } from "../../middleware/permissionMiddleware";
 import { findDonors } from "../../services/donorService";
 import { sendSuccess } from "../../utils/apiResponse";
 import { asyncHandler } from "../../utils/asyncHandler";
@@ -13,6 +14,7 @@ const router = Router();
 
 router.post(
   "/api/donors",
+  requirePermission("donations.view"),
   asyncHandler(
     async (
       req: Request<Record<string, string>, unknown, DonorSearchBody>,

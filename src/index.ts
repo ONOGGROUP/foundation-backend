@@ -3,6 +3,7 @@ import { createApp } from "./app";
 import { connectDB, disconnectDB } from "./config/db";
 import { env } from "./config/env";
 import routes from "./routes";
+import { ensureDefaultRbacData } from "./services/rbacService";
 
 const app = createApp(routes);
 let server: Server | undefined;
@@ -35,6 +36,7 @@ const shutdown = async (signal: string): Promise<void> => {
 const bootstrap = async (): Promise<void> => {
   try {
     await connectDB();
+    await ensureDefaultRbacData();
 
     server = app.listen(env.PORT, "0.0.0.0", () => {
       console.log(`Server running on port ${env.PORT} (${env.NODE_ENV})`);

@@ -1,13 +1,15 @@
 import type { RequestHandler } from "express";
 import { User } from "../models/userModel";
+import { resolvePublicUser } from "../services/rbacService";
 import { sendError } from "../utils/apiResponse";
 import { verifyToken } from "../utils/generateToken";
 
 const BEARER_PREFIX = "Bearer ";
 
 /**
- * Extracts and verifies the Bearer JWT if present, loads the live user from
- * MongoDB, and attaches `req.currentUser` and `req.user`.
+ * Extracts and verifies the Bearer JWT if present, loads the live user and
+ * resolved dynamic role/permissions from MongoDB, and attaches `req.currentUser`
+ * and `req.user`.
  */
 export const currentUser: RequestHandler = async (req, res, next) => {
   const authHeader = req.headers.authorization;
@@ -38,12 +40,17 @@ export const currentUser: RequestHandler = async (req, res, next) => {
       return;
     }
 
-    req.currentUser = user.toPublicJSON();
+    const publicUser = await resolvePublicUser(user);
+
+    req.currentUser = publicUser;
     req.user = {
       id: user._id.toString(),
-      role: user.role,
-      email: user.email,
-      ...(payload.roleId !== undefined ? { roleId: payload.roleId } : {}),
+      role: publicUser.role,
+      email: publicUser.email,
+      ...(publicUser.roleId ? { roleId: publicUser.roleId } : {}),
+      ...(payload.rememberMe !== undefined
+        ? { rememberMe: payload.rememberMe }
+        : {}),
     };
 
     next();

@@ -20,17 +20,22 @@ router.post(
         typeof req.body?.email === "string" ? req.body.email.trim() : "";
       const password =
         typeof req.body?.password === "string" ? req.body.password : "";
+      const rememberMe = req.body?.rememberMe === true;
 
       if (!email || !password) {
         throw new AppError("Email and password are required", badRequest);
       }
 
-      const { token, user } = await loginUser(email, password);
+      const { token, expiresIn, user } = await loginUser(
+        email,
+        password,
+        rememberMe
+      );
 
       sendSuccess(res, {
         statusCode: ok,
         message: "Login successful",
-        extra: { token, user },
+        extra: { token, expiresIn, rememberMe, user },
       });
     }
   )

@@ -29,6 +29,15 @@ export const env = {
   DATABASE_URL: process.env.DATABASE_URL ?? "",
   JWT_SECRET: process.env.JWT_SECRET ?? "",
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? "1d",
+  JWT_REMEMBER_EXPIRES_IN: process.env.JWT_REMEMBER_EXPIRES_IN ?? "30d",
+  FRONTEND_URL: (process.env.FRONTEND_URL ?? "http://localhost:3000").replace(
+    /\/+$/,
+    ""
+  ),
+  RESET_TOKEN_EXPIRES_MINUTES: parsePort(
+    process.env.RESET_TOKEN_EXPIRES_MINUTES,
+    30
+  ),
   SUPERADMIN_NAME: process.env.SUPERADMIN_NAME ?? "",
   SUPERADMIN_EMAIL: process.env.SUPERADMIN_EMAIL?.trim().toLowerCase() ?? "",
   SUPERADMIN_PASSWORD: process.env.SUPERADMIN_PASSWORD ?? "",

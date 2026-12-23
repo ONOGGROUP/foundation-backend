@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf 4000 && tsc",
+    "cmp": "rimraf 4000 && tsc -w",
+    "start": "nodemon src/index.js"
   },
   "keywords": [],
   "author": "",
@@ -12,13 +14,25 @@
   "type": "commonjs",
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
-  }
+    "nodemon": "^3.1.14",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ONOGGROUP/foundation-backend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ONOGGROUP/foundation-backend/issues"
+  },
+  "homepage": "https://github.com/ONOGGROUP/foundation-backend#readme"
 }

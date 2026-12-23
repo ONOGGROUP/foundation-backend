@@ -5,6 +5,7 @@ import AdministrationExpense, {
 } from "../models/administrationExpenseModel";
 import { User } from "../models/userModel";
 import { AppError } from "../utils/appError";
+import { buildSelectableYears } from "../utils/yearOptions";
 
 export const DEFAULT_EXPENSE_CATEGORIES = [
   "Salary",
@@ -211,7 +212,7 @@ export const getAdministrationExpenseReport = async (
   ).size;
 
   return {
-    availableYears: Array.from(yearSet).sort((a, b) => b - a),
+    availableYears: buildSelectableYears(yearSet),
     availableCategories: Array.from(categorySet).sort(),
     availablePaymentMethods: Array.from(methodSet).sort(),
     summary: {

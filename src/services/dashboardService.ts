@@ -1,5 +1,6 @@
 import Donor from "../models/donorModel";
 import Payment from "../models/paymentModel";
+import { buildSelectableYears } from "../utils/yearOptions";
 
 const MONTH_LABELS = [
   "Jan",
@@ -156,8 +157,15 @@ export const getDashboardSummary = async (
     }
   }
 
-  const availableYears = Array.from(yearSet).sort((a, b) => b - a);
-  const yearlyDonations: YearlyDonationPoint[] = [...availableYears]
+  const availableYears = buildSelectableYears(yearSet);
+  const chartYearSet = new Set<number>(yearlyMap.keys());
+  if (selectedYear !== "all") {
+    chartYearSet.add(selectedYear);
+  }
+  if (chartYearSet.size === 0) {
+    chartYearSet.add(new Date().getUTCFullYear());
+  }
+  const yearlyDonations: YearlyDonationPoint[] = Array.from(chartYearSet)
     .sort((a, b) => a - b)
     .map((year) => ({
       year,

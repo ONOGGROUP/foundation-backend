@@ -2,8 +2,9 @@ import type { Server } from "node:http";
 import { createApp } from "./app";
 import { connectDB, disconnectDB } from "./config/db";
 import { env } from "./config/env";
+import routes from "./routes";
 
-const app = createApp();
+const app = createApp(routes);
 let server: Server | undefined;
 let isShuttingDown = false;
 

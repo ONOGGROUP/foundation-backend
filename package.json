@@ -4,15 +4,9 @@
   "description": "Foundation Backend API (TypeScript)",
   "main": "dist/index.js",
   "scripts": {
-    "build": "rimraf dist && tsc",
-    "build:watch": "rimraf dist && tsc -w",
-    "compile": "rimraf dist && tsc",
-    "dev": "nodemon --watch src --ext ts --exec tsx src/index.ts",
-    "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit",
-    "seed:superadmin": "tsx src/seeders/createSuperAdmin.ts",
-    "seed:initial": "tsx src/seeders/initialSeeder.ts",
-    "test:mongo": "tsx src/scripts/testMongo.ts"
+   	"build": "rimraf 4000 && tsc",
+		"cmp": "rimraf 4000 && tsc -w",
+		"start": "nodemon src/index.ts"
   },
   "keywords": [],
   "author": "",

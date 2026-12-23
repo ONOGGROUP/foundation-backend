@@ -25,6 +25,7 @@ export const env = {
   PORT: parsePort(process.env.PORT, 5000),
   CORS_ORIGIN: parseCorsOrigins(process.env.CORS_ORIGIN),
   MONGO_URI: process.env.MONGO_URI ?? "",
+  DB_NAME: process.env.DB_NAME ?? "",
   DATABASE_URL: process.env.DATABASE_URL ?? "",
   JWT_SECRET: process.env.JWT_SECRET ?? "",
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN ?? "1d",

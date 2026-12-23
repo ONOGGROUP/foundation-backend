@@ -1,13 +1,12 @@
 import cors from "cors";
-import express, { type Application } from "express";
+import express, { type Application, type Router } from "express";
 import { env } from "./config/env";
 import {
   errorHandler,
   notFoundHandler,
 } from "./middleware/errorMiddleware";
-import routes from "./routes";
 
-export const createApp = (): Application => {
+export const createApp = (routes: Router): Application => {
   const app = express();
 
   app.use(

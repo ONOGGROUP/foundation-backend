@@ -1,5 +1,5 @@
-import mongoose from "mongoose";
-import { requireEnv } from "./env";
+import mongoose, { type ConnectOptions } from "mongoose";
+import { env, requireEnv } from "./env";
 
 export const connectDB = async (uri?: string): Promise<typeof mongoose> => {
   if (mongoose.connection.readyState === 1) {
@@ -7,8 +7,9 @@ export const connectDB = async (uri?: string): Promise<typeof mongoose> => {
   }
 
   const mongoUri = uri ?? requireEnv("MONGO_URI");
-  const connection = await mongoose.connect(mongoUri);
-  console.log("MongoDB connected successfully");
+  const options: ConnectOptions = env.DB_NAME ? { dbName: env.DB_NAME } : {};
+  const connection = await mongoose.connect(mongoUri, options);
+  console.log(`MongoDB connected successfully (db: ${connection.connection.name})`);
   return connection;
 };
 

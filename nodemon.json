@@ -1,0 +1,7 @@
+{
+  "watch": ["src"],
+  "ext": "ts,json",
+  "ignore": ["src/**/*.spec.ts", "dist/**"],
+  "delay": 500,
+  "exec": "tsc && node dist/index.js"
+}

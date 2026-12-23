@@ -215,3 +215,30 @@ export const resetPasswordWithToken = async (
   user.resetPasswordExpires = null;
   await user.save();
 };
+
+export const changeUserPassword = async (
+  userId: string,
+  currentPassword: string,
+  newPassword: string
+): Promise<void> => {
+  if (!currentPassword || !newPassword) {
+    throw new AppError("Current password and new password are required", 400);
+  }
+
+  if (newPassword.length < 6) {
+    throw new AppError("New password must be at least 6 characters long", 400);
+  }
+
+  const user = await User.findById(userId).select("+password");
+  if (!user) {
+    throw new AppError("User not found", 404);
+  }
+
+  const isMatch = await user.comparePassword(currentPassword);
+  if (!isMatch) {
+    throw new AppError("Current password is incorrect", 400);
+  }
+
+  user.password = newPassword;
+  await user.save();
+};

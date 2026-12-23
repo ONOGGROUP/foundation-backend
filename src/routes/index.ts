@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { changePasswordRouter } from "../controllers/auth/changePassword";
 import { getCurrentUserRouter } from "../controllers/auth/currentUser";
 import { forgotPasswordRouter } from "../controllers/auth/forgotPassword";
 import { loginRouter } from "../controllers/auth/login";
@@ -7,7 +8,9 @@ import { resetPasswordRouter } from "../controllers/auth/resetPassword";
 import { dashboardRouter } from "../controllers/dashboard";
 import { getAllDonorsRouter } from "../controllers/donors/getAllDonors";
 import { searchDonorsRouter } from "../controllers/donors/searchDonors";
+import { expensesRouter } from "../controllers/expenses";
 import { healthCheckRouter } from "../controllers/health";
+import { reportsRouter } from "../controllers/reports";
 import { rolesRouter } from "../controllers/roles";
 import { usersRouter } from "../controllers/users";
 import { currentUser, requireAuth } from "../middleware/authMiddleware";
@@ -26,7 +29,10 @@ const routes = Router();
 // AUTH
 [
   getCurrentUserRouter,
+  changePasswordRouter,
   dashboardRouter,
+  reportsRouter,
+  expensesRouter,
   rolesRouter,
   usersRouter,
   getAllDonorsRouter,
